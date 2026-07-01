@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="description" content="Clara Joy - Premium creative marketing agency portfolio. See our campaign marketing, book trailers, audiobooks, and social media work." />
+    <title>Clara Joy · Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.1/css/all.min.css" />
+
+    <style>
+        /* ----- Reset & Base ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .logo, .nav-links a {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold {
+            color: #C9A03D;
+        }
+
+        /* ----- Navigation ----- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201,160,61,0.2);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .logo span {
+            color: #C9A03D;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #C9A03D;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #ffffff;
+        }
+
+        /* ----- Portfolio Page ----- */
+        .portfolio-page {
+            padding: 120px 5% 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .portfolio-page .page-title {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .portfolio-page .page-subtitle {
+            text-align: center;
+            color: #aaaaaa;
+            font-size: 18px;
+            margin-bottom: 50px;
+        }
+
+        /* Tabs */
+        .portfolio-tabs {
+            text-align: center;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .portfolio-tabs .tab-btn {
+            background: none;
+            border: 1px solid #333;
+            color: #ffffff;
+            padding: 12px 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 0;
+        }
+
+        .portfolio-tabs .tab-btn:hover {
+            border-color: #C9A03D;
+            color: #C9A03D;
+        }
+
+        .portfolio-tabs .tab-btn.active {
+            background: #C9A03D;
+            color: #000000;
+            border-color: #C9A03D;
+        }
+
+        /* Category Container */
+        .portfolio-category {
+            display: none;
+        }
+
+        .portfolio-category.active {
+            display: block;
+        }
+
+        .category-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #C9A03D;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        /* Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Portfolio Item */
+        .portfolio-item {
+            background: #111111;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #1a1a1a;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-6px);
+            border-color: #C9A03D;
+            box-shadow: 0 10px 30px rgba(201, 160, 61, 0.1);
+        }
+
+        .portfolio-media {
+            position: relative;
+            background: #0a0a0a;
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .portfolio-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .portfolio-media iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Badge */
+        .media-type-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            z-index: 2;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .media-type-badge.image {
+            background: rgba(0, 0, 0, 0.8);
+            color: #C9A03D;
+            border: 1px solid #C9A03D;
+        }
+
+        .media-type-badge.video {
+            background: #C9A03D;
+            color: #000000;
+        }
+
+        .media-type-badge i {
+            margin-right: 6px;
+        }
+
+        /* Info */
+        .portfolio-info {
+            padding: 18px 22px 22px;
+        }
+
+        .portfolio-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 4px;
+            color: #ffffff;
+        }
+
+        .portfolio-info p {
+            font-size: 14px;
+            color: #C9A03D;
+            font-weight: 400;
+        }
+
+        /* ===== FOOTER - EXACTLY AS SPECIFIED ===== */
+        footer {
+            background: #0a0a0a;
+            padding: 50px 5% 30px;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #1a1a1a;
+            margin-bottom: 30px;
+        }
+
+        .footer-brand .logo {
+            font-size: 22px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 2px;
+            color: #f0ece4;
+        }
+
+        .footer-brand .logo span {
+            color: #C9A03D;
+        }
+
+        .footer-brand p {
+            color: #888;
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-links h4 {
+            color: #C9A03D;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #888;
+            font-size: 14px;
+            padding: 6px 0;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #C9A03D;
+        }
+
+        .footer-social h4 {
+            color: #C9A03D;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .footer-social a {
+            color: #888;
+            font-size: 22px;
+            margin-right: 15px;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            color: #C9A03D;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer-bottom .gold {
+            color: #C9A03D;
+        }
+
+        .footer-bottom .tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #C9A03D;
+            margin-top: 6px;
+            font-size: 16px;
+        }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float i {
+            font-size: 32px;
+            color: white;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #000;
+                padding: 20px;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            .portfolio-page {
+                padding: 100px 4% 60px;
+            }
+
+            .portfolio-page .page-title {
+                font-size: 36px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .portfolio-media {
+                height: 180px;
+            }
+
+            .portfolio-tabs .tab-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+
+            .category-title {
+                font-size: 22px;
+            }
+
+            .portfolio-info h4 {
+                font-size: 15px;
+            }
+
+            .portfolio-info p {
+                font-size: 12px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 25px;
+            }
+
+            .footer-social a {
+                margin: 0 10px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-media {
+                height: 200px;
+            }
+
+            .portfolio-tabs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .portfolio-tabs .tab-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <div class="logo">CLARA <span>JOY</span></div>
+        <div class="menu-icon" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html" class="active">Portfolio</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== PORTFOLIO SECTION ===== -->
+    <section class="portfolio-page">
+        <h1 class="page-title">Our <span class="gold">Portfolio</span></h1>
+        <p class="page-subtitle">Explore our work across all service categories.</p>
+
+        <div class="portfolio-tabs">
+            <button class="tab-btn active" onclick="showCategory('campaign')">📊 Campaign Marketing</button>
+            <button class="tab-btn" onclick="showCategory('trailer')">🎬 Book Trailers</button>
+            <button class="tab-btn" onclick="showCategory('audiobook')">🎧 Audiobook Services</button>
+            <button class="tab-btn" onclick="showCategory('social')">📱 Social Media</button>
+        </div>
+
+        <!-- CAMPAIGN MARKETING -->
+        <div id="campaign-category" class="portfolio-category active">
+            <h3 class="category-title">Campaign Marketing Projects</h3>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/campaign (1).png" alt="Campaign 1" onerror="this.src='https://picsum.photos/400/300?random=1'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Email Campaign Design</h4>
+                        <p>High-converting email templates</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/campaign (2).png" alt="Campaign 2" onerror="this.src='https://picsum.photos/400/300?random=2'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Launch Strategy</h4>
+                        <p>Comprehensive campaign roadmap</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/campaign (3).png" alt="Campaign 3" onerror="this.src='https://picsum.photos/400/300?random=3'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Audience Targeting</h4>
+                        <p>Reader persona development</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/campaign (4).png" alt="Campaign 4" onerror="this.src='https://picsum.photos/400/300?random=4'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Campaign Analytics</h4>
+                        <p>Performance tracking dashboard</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/campaign (5).png" alt="Campaign 5" onerror="this.src='https://picsum.photos/400/300?random=5'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>ROI Reporting</h4>
+                        <p>Detailed conversion metrics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOOK TRAILERS -->
+        <div id="trailer-category" class="portfolio-category">
+            <h3 class="category-title">Book Trailer Projects</h3>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/2VYroKZzrps" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Winning Author Book</h4>
+                        <p>Cinematic book trailer</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/J8yGoqpL4Fg" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Author Book</h4>
+                        <p>Engaging storytelling trailer</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/-yzcc4lsA3A" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>World Gone Mad</h4>
+                        <p>Powerful narrative trailer</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/APRmKfgn_Q0" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Author Book Romance</h4>
+                        <p>Romantic cinematic trailer</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/5bj0j3j8Q_8" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Dear Missing Friend</h4>
+                        <p>Emotional book trailer</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/PTUgWA4SMTk" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Ancient Prophecy</h4>
+                        <p>Epic fantasy trailer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AUDIOBOOKS -->
+        <div id="audiobook-category" class="portfolio-category">
+            <h3 class="category-title">Audiobook Projects</h3>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/cUYFLW6tbMc" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Audiobook Romance 1</h4>
+                        <p>Professional narration</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/jHx-EYsGCdA" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Audiobook 2</h4>
+                        <p>Studio-quality production</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/L-ZFoCCyO3w" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Audiobook 3</h4>
+                        <p>Mastered audio sample</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/_9_hZ2yOJ48" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Audiobook 4</h4>
+                        <p>Character voice sample</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/akpOD1vrmiM" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Audiobook 5</h4>
+                        <p>Professional delivery</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge video"><i class="fab fa-youtube"></i> YOUTUBE</span>
+                        <iframe src="https://www.youtube.com/embed/yi0UARq1lmw" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Audiobook 6</h4>
+                        <p>Energetic narration</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOCIAL MEDIA -->
+        <div id="social-category" class="portfolio-category">
+            <h3 class="category-title">Social Media Marketing Projects</h3>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/Social Media  (10).png" alt="Social 1" onerror="this.src='https://picsum.photos/400/300?random=10'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Instagram Feed Design</h4>
+                        <p>Cohesive brand aesthetic</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/Social Media  (9).png" alt="Social 2" onerror="this.src='https://picsum.photos/400/300?random=11'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Engagement Strategy</h4>
+                        <p>Community growth plan</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/Social Media  (1).png"Social 3" onerror="this.src='https://picsum.photos/400/300?random=12'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Content Calendar</h4>
+                        <p>30-day posting schedule</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/Social Media  (2).png" alt="Social 4" onerror="this.src='https://picsum.photos/400/300?random=13'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Visual Content</h4>
+                        <p>Brand storytelling</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/Social Media  (3).png" alt="Social 5" onerror="this.src='https://picsum.photos/400/300?random=14'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Engagement Analytics</h4>
+                        <p>Monthly performance reports</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/Social Media  (4).png" alt="Social 6" onerror="this.src='https://picsum.photos/400/300?random=15'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Campaign Planning</h4>
+                        <p>Strategic content mapping</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/Social Media  (5).png" alt="Social 7" onerror="this.src='https://picsum.photos/400/300?random=16'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Brand Identity</h4>
+                        <p>Visual consistency</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/Social Media  (6).png" alt="Social 8" onerror="this.src='https://picsum.photos/400/300?random=17'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Influencer Collab</h4>
+                        <p>Partnership strategy</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/Social Media  (7).png" alt="Social 9" onerror="this.src='https://picsum.photos/400/300?random=18'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Growth Strategy</h4>
+                        <p>Audience expansion</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-media">
+                        <span class="media-type-badge image"><i class="fas fa-image"></i> IMAGE</span>
+                        <img src="img/Social Media  (8).png" alt="Social 10" onerror="this.src='https://picsum.photos/400/300?random=19'">
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Community Management</h4>
+                        <p>Engagement tracking</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER - EXACTLY AS SPECIFIED ===== -->
+    <footer>
+        <div class="footer-content">
+            <!-- Brand -->
+            <div class="footer-brand">
+                <div class="logo">CLARA <span>JOY</span></div>
+                <p>Premium Creative Marketing Agency for Authors &amp; Brands</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <!-- Legal -->
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+
+            <!-- Social -->
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 <span class="gold">Clara Joy Agency</span> — All Rights Reserved</p>
+            <p class="tagline">Storytelling that sells.</p>
+        </div>
+    </footer>
+
+    <!-- ===== WHATSAPP FLOAT ===== -->
+    <a href="https://wa.me/+16727674431" class="whatsapp-float" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ----- NAVIGATION TOGGLE -----
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // ----- PORTFOLIO TAB FUNCTION -----
+        function showCategory(category) {
+            // Get all category containers
+            var categories = document.querySelectorAll('.portfolio-category');
+            categories.forEach(function(cat) {
+                cat.classList.remove('active');
+            });
+
+            // Show the selected category
+            var selected = document.getElementById(category + '-category');
+            if (selected) {
+                selected.classList.add('active');
+            }
+
+            // Update tab buttons
+            var tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(function(tab) {
+                tab.classList.remove('active');
+                // Check if this tab's onclick matches the category
+                var onclick = tab.getAttribute('onclick');
+                if (onclick && onclick.includes("'" + category + "'")) {
+                    tab.classList.add('active');
+                }
+            });
+        }
+
+        // ----- SET DEFAULT TAB ON PAGE LOAD -----
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if any tab is active, if not set campaign as active
+            var activeTab = document.querySelector('.tab-btn.active');
+            if (!activeTab) {
+                var firstTab = document.querySelector('.tab-btn');
+                if (firstTab) {
+                    firstTab.classList.add('active');
+                    var onclick = firstTab.getAttribute('onclick');
+                    if (onclick) {
+                        var match = onclick.match(/'(campaign|trailer|audiobook|social)'/);
+                        if (match) {
+                            showCategory(match[1]);
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
